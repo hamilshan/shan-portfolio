@@ -1,107 +1,145 @@
+document.documentElement.classList.add("js");
 
-window.addEventListener("load",()=>{
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-setTimeout(()=>{
+/* ---------- Mobile menu ---------- */
 
-document.getElementById("loader").style.opacity="0";
+const toggle = document.querySelector(".menu-toggle");
+const links = document.getElementById("nav-links");
 
-setTimeout(()=>{
-document.getElementById("loader").style.display="none";
-},800);
-
-},1200);
-
+toggle.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    links.classList.toggle("open", !open);
 });
 
-const glow=document.querySelector(".cursor-glow");
-
-document.addEventListener("mousemove",e=>{
-glow.style.left=e.clientX+"px";
-glow.style.top=e.clientY+"px";
+links.querySelectorAll("a").forEach(a => {
+    a.addEventListener("click", () => {
+        toggle.setAttribute("aria-expanded", "false");
+        links.classList.remove("open");
+    });
 });
 
-const words=[
-"MERN Developer",
-"Frontend Enthusiast",
-"Backend Explorer",
-"UI Lover"
+/* ---------- Header shadow + scroll progress ---------- */
+
+const header = document.querySelector(".site-header");
+const progress = document.querySelector(".progress");
+
+function onScroll(){
+    const y = window.scrollY;
+    header.classList.toggle("scrolled", y > 20);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+}
+window.addEventListener("scroll", onScroll, { passive:true });
+onScroll();
+
+/* ---------- Typing role ---------- */
+
+const words = [
+    "MERN Developer",
+    "Frontend Enthusiast",
+    "Backend Explorer",
+    "IoT Tinkerer",
+    "UI Lover"
 ];
 
-let word=0;
-let char=0;
-let deleting=false;
+const typing = document.getElementById("typing");
 
-const typing=document.getElementById("typing");
+if (!reduceMotion){
+    let word = 0, char = words[0].length, deleting = true;
 
-function type(){
+    function type(){
+        const text = words[word];
 
-let text=words[word];
+        if (!deleting){
+            typing.textContent = text.slice(0, ++char);
+            if (char === text.length){
+                deleting = true;
+                setTimeout(type, 1600);
+                return;
+            }
+        } else {
+            typing.textContent = text.slice(0, --char);
+            if (char === 0){
+                deleting = false;
+                word = (word + 1) % words.length;
+            }
+        }
+        setTimeout(type, deleting ? 45 : 90);
+    }
 
-if(!deleting){
-typing.textContent=text.slice(0,++char);
-
-if(char===text.length){
-deleting=true;
-setTimeout(type,1200);
-return;
-}
-}else{
-typing.textContent=text.slice(0,--char);
-
-if(char===0){
-deleting=false;
-word=(word+1)%words.length;
-}
-}
-
-setTimeout(type,deleting?50:100);
-
+    setTimeout(type, 2200);
 }
 
-type();
+/* ---------- Reveal on scroll ---------- */
 
-const reveals=document.querySelectorAll(".reveal");
+const reveals = document.querySelectorAll(".reveal");
 
-function reveal(){
+if ("IntersectionObserver" in window && !reduceMotion){
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting){
+                entry.target.classList.add("in");
+                io.unobserve(entry.target);
+            }
+        });
+    }, { threshold:0.12, rootMargin:"0px 0px -60px 0px" });
 
-reveals.forEach(section=>{
-
-const top=section.getBoundingClientRect().top;
-
-if(top<window.innerHeight-100){
-
-section.classList.add("active");
-
+    reveals.forEach(el => io.observe(el));
+} else {
+    reveals.forEach(el => el.classList.add("in"));
 }
 
-});
+/* ---------- Terminal code typing (starts when visible) ---------- */
 
+const codeEl = document.getElementById("codeTyping");
+
+const codeLines = [
+    ["k","const "], ["","shan = {\n"],
+    ["p","  role"], ["",": "], ["s",'"Software Engineer"'], ["",",\n"],
+    ["p","  stack"], ["",": ["], ["s",'"React"'], ["",", "], ["s",'"Node"'], ["",", "], ["s",'"Flask"'], ["","],\n"],
+    ["p","  passion"], ["",": "], ["s",'"Building digital experiences"'], ["",",\n"],
+    ["p","  basedIn"], ["",": "], ["s",'"Kerala, India"'], ["",",\n"],
+    ["p","  status"], ["",": "], ["s",'"Always learning"'], ["","\n};"]
+];
+
+function renderFull(){
+    codeEl.innerHTML = "";
+    codeLines.forEach(([cls, txt]) => {
+        const span = document.createElement("span");
+        if (cls) span.className = cls;
+        span.textContent = txt;
+        codeEl.appendChild(span);
+    });
 }
 
-window.addEventListener("scroll",reveal);
+function typeCode(){
+    let seg = 0, pos = 0, span = null;
 
-reveal();
-
-const code=`const shan = {
-role: "Software Engineer",
-passion: "Building Digital Experiences",
-status: "Always Learning"
-};`;
-
-let i=0;
-
-function codeType(){
-
-if(i<code.length){
-
-document.getElementById("codeTyping").textContent+=code.charAt(i);
-
-i++;
-
-setTimeout(codeType,25);
-
+    function step(){
+        if (seg >= codeLines.length) return;
+        const [cls, txt] = codeLines[seg];
+        if (pos === 0){
+            span = document.createElement("span");
+            if (cls) span.className = cls;
+            codeEl.appendChild(span);
+        }
+        span.textContent += txt.charAt(pos++);
+        if (pos >= txt.length){ seg++; pos = 0; }
+        setTimeout(step, 22);
+    }
+    step();
 }
 
+if (reduceMotion || !("IntersectionObserver" in window)){
+    renderFull();
+} else {
+    const termIO = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting){
+            typeCode();
+            termIO.disconnect();
+        }
+    }, { threshold:0.4 });
+    termIO.observe(document.querySelector(".terminal"));
 }
-
-codeType();
