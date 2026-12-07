@@ -23,13 +23,10 @@ links.querySelectorAll("a").forEach(a => {
 /* ---------- Header shadow + scroll progress ---------- */
 
 const header = document.querySelector(".site-header");
-const progress = document.querySelector(".progress");
 
 function onScroll(){
     const y = window.scrollY;
     header.classList.toggle("scrolled", y > 20);
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
 }
 window.addEventListener("scroll", onScroll, { passive:true });
 onScroll();
@@ -37,11 +34,10 @@ onScroll();
 /* ---------- Typing role ---------- */
 
 const words = [
+    "Full-Stack Developer",
     "MERN Developer",
-    "Frontend Enthusiast",
-    "Backend Explorer",
-    "IoT Tinkerer",
-    "UI Lover"
+    "Python Developer",
+    "IoT Researcher"
 ];
 
 const typing = document.getElementById("typing");
@@ -96,12 +92,14 @@ if ("IntersectionObserver" in window && !reduceMotion){
 const codeEl = document.getElementById("codeTyping");
 
 const codeLines = [
-    ["k","const "], ["","shan = {\n"],
-    ["p","  role"], ["",": "], ["s",'"Software Engineer"'], ["",",\n"],
-    ["p","  stack"], ["",": ["], ["s",'"React"'], ["",", "], ["s",'"Node"'], ["",", "], ["s",'"Flask"'], ["","],\n"],
-    ["p","  passion"], ["",": "], ["s",'"Building digital experiences"'], ["",",\n"],
-    ["p","  basedIn"], ["",": "], ["s",'"Kerala, India"'], ["",",\n"],
-    ["p","  status"], ["",": "], ["s",'"Always learning"'], ["","\n};"]
+    ["c","// Quick overview\n"],
+    ["kw","const "], ["","engineer = {\n"],
+    ["k","  name"], ["",": "], ["s",'"Muhammed Hamil Shan"'], ["",",\n"],
+    ["k","  frontend"], ["",": ["], ["s",'"React"'], ["",", "], ["s",'"JavaScript"'], ["",", "], ["s",'"Bootstrap"'], ["","],\n"],
+    ["k","  backend"], ["",": ["], ["s",'"Node.js"'], ["",", "], ["s",'"Express"'], ["",", "], ["s",'"Flask"'], ["","],\n"],
+    ["k","  databases"], ["",": ["], ["s",'"MongoDB"'], ["",", "], ["s",'"MySQL"'], ["","],\n"],
+    ["k","  research"], ["",": "], ["s",'"IoT assistive tech"'], ["",",\n"],
+    ["k","  openToWork"], ["",": "], ["b","true"], ["","\n};"]
 ];
 
 function renderFull(){
@@ -127,7 +125,7 @@ function typeCode(){
         }
         span.textContent += txt.charAt(pos++);
         if (pos >= txt.length){ seg++; pos = 0; }
-        setTimeout(step, 22);
+        setTimeout(step, 14);
     }
     step();
 }
@@ -142,4 +140,25 @@ if (reduceMotion || !("IntersectionObserver" in window)){
         }
     }, { threshold:0.4 });
     termIO.observe(document.querySelector(".terminal"));
+}
+
+/* ---------- Highlight current section in nav ---------- */
+
+const navMap = {};
+links.querySelectorAll('a[href^="#"]').forEach(a => { navMap[a.getAttribute("href").slice(1)] = a; });
+
+if ("IntersectionObserver" in window){
+    const secIO = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            const a = navMap[e.target.id];
+            if (a && e.isIntersecting){
+                Object.values(navMap).forEach(x => x.classList.remove("active"));
+                a.classList.add("active");
+            }
+        });
+    }, { rootMargin:"-45% 0px -50% 0px" });
+    Object.keys(navMap).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) secIO.observe(el);
+    });
 }
