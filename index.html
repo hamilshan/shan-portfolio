@@ -11,12 +11,6 @@
     <meta name="description" content="Official portfolio of Muhammed Hamil Shan, Software Engineer, Full-Stack Developer, and IoT Research Co-author.">
     <meta name="keywords" content="Muhammed Hamil Shan, Hamil Shan, Software Engineer, Full Stack Developer, Flask, React, Python, IoT">
     <meta name="author" content="Muhammed Hamil Shan">
-    <meta name="theme-color" content="#07060C">
-
-    <!-- Apply saved theme before paint -->
-    <script>
-        try { if (localStorage.getItem("theme") === "light") document.documentElement.setAttribute("data-theme", "light"); } catch (e) {}
-    </script>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="assets/images/favicon.png">
@@ -24,7 +18,8 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 
     <!-- Open Graph (LinkedIn, WhatsApp, Facebook) -->
     <meta property="og:title" content="Muhammed Hamil Shan | Software Engineer Portfolio">
@@ -43,340 +38,486 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="layout-sidebar">
+<body>
 
-<a class="skip" href="#main">Skip to content</a>
+<div id="loader">
+<h1>HAMILSHAN</h1>
+</div>
 
-<div class="bg-grid" aria-hidden="true"></div>
+<div class="cursor-glow"></div>
 
-<aside class="site-header sidebar">
-    <div class="side-top">
-        <img class="side-photo" src="assets/images/profile.png" alt="Portrait of Muhammed Hamil Shan">
-        <div class="nav-actions">
-            <button class="theme-toggle" type="button" aria-label="Switch to light mode">
-                <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-                <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-            </button>
-            <button class="menu-toggle" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span><span class="sr">Menu</span></button>
-        </div>
-    </div>
-    <h1 class="hero-name side-name" id="top">Muhammed Hamil Shan</h1>
-    <p class="hero-role">Software Engineer<br><span id="typing" class="typing">Full-Stack Developer</span></p>
-    <p class="side-desc">I build reliable web apps with React, Node.js and Flask, and co-authored published IoT research.</p>
+<header>
 
-    <ul id="nav-links" class="nav-links side-nav">
-        <li><a href="#about"><span class="idx">01</span> About</a></li>
-        <li><a href="#skills"><span class="idx">02</span> Tech stack</a></li>
-        <li><a href="#experience"><span class="idx">03</span> Experience</a></li>
-        <li><a href="#projects"><span class="idx">04</span> Projects</a></li>
-        <li><a href="#research"><span class="idx">05</span> Research</a></li>
-        <li><a href="#education"><span class="idx">06</span> Education</a></li>
-        <li><a href="#contact"><span class="idx">07</span> Contact</a></li>
-    </ul>
+<nav>
 
-    <div class="side-foot">
-        <a href="assets/resume/Shan-Resume.pdf" class="btn btn-primary" download>Download résumé</a>
-        <ul class="hero-links">
-            <li><a href="https://github.com/hamilshan" target="_blank" rel="noopener">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/hamil-shan-81610a26b" target="_blank" rel="noopener">LinkedIn</a></li>
-            <li><a href="mailto:hamilshan7@gmail.com">Email</a></li>
-        </ul>
-    </div>
-</aside>
+<div class="logo">HAMILSHAN</div>
 
+<ul>
 
-<main id="main">
+<li><a href="#about">About</a></li>
 
-<!-- ABOUT -->
-<section id="about" class="section">
-    <h2 class="section-title"><span class="idx">01.</span> About</h2>
+<li><a href="#skills">Skills</a></li>
 
-    <div class="about">
-        <div class="about-copy reveal">
-            <p class="lead">
-                I'm a software engineer who enjoys turning ideas into responsive, user-focused
-                applications that pair clean design with practical functionality.
-            </p>
-            <p>
-                My work includes Pharma Choice, a pharmacy management system; GOFY, a hotel
-                and restaurant offers platform; and an IoT Smart Cart research project for
-                visually impaired shoppers. I work across the stack with HTML, CSS, JavaScript,
-                React, Node.js, Python, Flask, MongoDB and MySQL.
-            </p>
-            <p>
-                I believe great software comes from continuous learning, careful problem-solving
-                and attention to detail. I'm looking to build products with real-world impact
-                alongside a team that values craft and collaboration.
-            </p>
-        </div>
+<li><a href="#experience">Experience</a></li>
 
-        <div class="terminal reveal" aria-label="Code snippet describing Shan">
-            <div class="window-bar">
-                <span class="dots"><i></i><i></i><i></i></span>
-                <span class="window-title">shan.js</span>
-            </div>
-            <pre><code id="codeTyping"></code></pre>
-        </div>
-    </div>
+<li><a href="#projects">Projects</a></li>
+
+<li><a href="#research">Research</a></li>
+
+<li><a href="#education">Education</a></li>
+
+<li><a href="#certificates">Certificates</a></li>
+
+<li><a href="#contact">Contact</a></li>
+
+</ul>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-left">
+
+<p class="small-text">Software Engineer</p>
+
+<h1>Hi, I'm Hamilshan</h1>
+
+<h2 id="typing"></h2>
+
+<p class="hero-desc">
+
+Building Digital Experiences with Code, Creativity, and Purpose.
+
+</p>
+
+<div class="hero-buttons">
+
+<a href="#projects" class="btn">View Projects</a>
+
+<a href="assets/resume/Shan-Resume.pdf" class="btn-outline" download>
+
+Download Resume
+
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<img src="assets/images/profile.png" alt="Profile">
+
+</div>
+
 </section>
 
-<!-- SKILLS -->
-<section id="skills" class="section">
-    <h2 class="section-title"><span class="idx">02.</span> Tech stack</h2>
+<section id="about" class="reveal">
 
-    <div class="skills reveal">
-        <div class="skill-group">
-            <h3>Frontend</h3>
-            <ul><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li><li>Bootstrap</li></ul>
-        </div>
-        <div class="skill-group">
-            <h3>Backend</h3>
-            <ul><li>Node.js</li><li>Express</li><li>Python</li><li>Flask</li><li>REST APIs</li></ul>
-        </div>
-        <div class="skill-group">
-            <h3>Databases</h3>
-            <ul><li>MongoDB</li><li>MySQL</li></ul>
-        </div>
-        <div class="skill-group">
-            <h3>Tools &amp; IoT</h3>
-            <ul><li>Git</li><li>GitHub</li><li>Raspberry Pi</li><li>Arduino</li><li>RFID</li></ul>
-        </div>
-    </div>
+<h2>About Me</h2>
+
+<div class="glass-card">
+
+<p>
+
+I'm Shan, a Software Engineer with a passion for building modern, user-focused digital solutions. I enjoy turning ideas into responsive web applications that combine clean design with practical functionality. My experience includes developing projects such as Pharma Choice, a pharmacy management system, GOFY, a hotel and restaurant offers platform, and contributing to an IoT-based Smart Cart research project. I work with technologies including HTML, CSS, JavaScript, Bootstrap, React, Python, Flask, Node.js, MongoDB, and MySQL, and I'm constantly expanding my skills in full-stack development. I believe great software is created through continuous learning, problem-solving, and attention to detail. My goal is to build innovative applications that create real-world impact while growing as a developer through challenging projects, collaboration, and emerging technologies.
+
+
+</p>
+
+</div>
+
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience" class="section">
-    <h2 class="section-title"><span class="idx">03.</span> Experience</h2>
+<section id="skills" class="reveal">
 
-    <ol class="timeline">
+<h2>Tech Stack</h2>
 
-        <li class="job reveal">
-            <div class="job-meta">
-                <span class="job-date">2025</span>
-                <span class="job-type">Internship</span>
-            </div>
-            <div class="job-body">
-                <h3>Software Development Intern <span class="at">@ Mindset IT Solutions</span></h3>
-                <ul>
-                    <li>Developed the Pharma Choice pharmacy management system.</li>
-                    <li>Built responsive interfaces using HTML, CSS, Bootstrap and JavaScript.</li>
-                    <li>Worked with Flask and MySQL for backend development.</li>
-                    <li>Implemented authentication, order management and admin dashboard features.</li>
-                </ul>
-                <div class="chips"><span>Flask</span><span>MySQL</span><span>Bootstrap</span><span>REST API</span></div>
-            </div>
-        </li>
+<div class="skills-grid">
 
-        <li class="job reveal">
-            <div class="job-meta">
-                <span class="job-date">2025</span>
-                <span class="job-type">Research</span>
-            </div>
-            <div class="job-body">
-                <h3>IoT Developer &amp; Research Co-Author <span class="at">@ Smart IoT Cart</span></h3>
-                <ul>
-                    <li>Developed an intelligent shopping trolley for visually impaired users.</li>
-                    <li>Integrated RFID product recognition, voice interaction and obstacle detection.</li>
-                    <li>Implemented real-time navigation using Raspberry Pi and Arduino.</li>
-                    <li>Co-authored a published research paper in IJSRED (Volume 8, Issue 6, 2025).</li>
-                </ul>
-                <div class="chips"><span>Raspberry Pi</span><span>Arduino</span><span>RFID</span><span>IoT</span><span>Embedded Systems</span></div>
-            </div>
-        </li>
+<div class="skill">HTML</div>
+<div class="skill">CSS</div>
+<div class="skill">JavaScript</div>
+<div class="skill">Bootstrap</div>
+<div class="skill">React</div>
+<div class="skill">Node.js</div>
+<div class="skill">Express</div>
+<div class="skill">MongoDB</div>
+<div class="skill">MySQL</div>
+<div class="skill">Flask</div>
+<div class="skill">Git</div>
+<div class="skill">GitHub</div>
+<div class="skill">Python</div>
+<div class="skill">IoT</div>
 
-        <li class="job reveal">
-            <div class="job-meta">
-                <span class="job-date">Startup</span>
-                <span class="job-type">Full stack</span>
-            </div>
-            <div class="job-body">
-                <h3>Full-Stack Web Developer <span class="at">@ GOFY</span></h3>
-                <ul>
-                    <li>Designed and developed a platform for discovering hotel and restaurant offers.</li>
-                    <li>Built a producer dashboard for businesses to manage offers.</li>
-                    <li>Created category-based browsing and responsive user interfaces.</li>
-                    <li>Planned scalable features including AI assistance and analytics.</li>
-                </ul>
-                <div class="chips"><span>React</span><span>Node.js</span><span>MongoDB</span><span>JavaScript</span></div>
-            </div>
-        </li>
+</div>
 
-        <li class="job reveal">
-            <div class="job-meta">
-                <span class="job-date">Ongoing</span>
-                <span class="job-type">Python</span>
-            </div>
-            <div class="job-body">
-                <h3>Python Developer <span class="at">@ Academic &amp; personal projects</span></h3>
-                <ul>
-                    <li>Built multiple Python applications and automation scripts.</li>
-                    <li>Worked with APIs, file handling and object-oriented programming.</li>
-                    <li>Strengthened problem-solving through continuous coding practice.</li>
-                </ul>
-                <div class="chips"><span>Python</span><span>OOP</span><span>APIs</span><span>Automation</span></div>
-            </div>
-        </li>
-
-    </ol>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects" class="section">
-    <h2 class="section-title"><span class="idx">04.</span> Featured projects</h2>
+<section id="experience" class="reveal">
 
-    <div class="projects">
+    <h2>Experience</h2>
 
-        <article class="project reveal">
-            <div class="project-media">
-                <img src="assets/images/pharma-choice.png" alt="Pharma Choice dashboard screenshot" loading="lazy">
-            </div>
-            <div class="project-body">
-                <h3>Pharma Choice</h3>
-                <p>
-                    Pharmacy management web app with separate customer and admin dashboards for
-                    ordering medicines, tracking purchases, and managing inventory, pricing and orders.
-                </p>
-                <div class="chips"><span>Flask</span><span>MySQL</span><span>Bootstrap</span><span>JavaScript</span></div>
-                <div class="project-links">
-                    <a href="https://github.com/hamilshan" target="_blank" rel="noopener">Source code</a>
+    <p class="experience-sub">
+        Hands-on experience in building real-world applications across IoT,
+        Full-Stack Web Development, and Python.
+    </p>
+
+    <div class="timeline">
+
+        <!-- Internship -->
+        <div class="timeline-item">
+
+            <div class="timeline-header">
+
+                <div>
+                    <h3>Software Development Intern</h3>
+                    <p class="company">Mindset IT Solutions</p>
+                    <p class="date">2025</p>
                 </div>
-            </div>
-        </article>
 
-        <article class="project reveal">
-            <div class="project-media">
-                <img src="assets/images/gofy.png" alt="GOFY offers platform screenshot" loading="lazy">
-            </div>
-            <div class="project-body">
-                <h3>GOFY</h3>
-                <p>
-                    Platform for discovering hotel and restaurant offers by category, with a
-                    producer dashboard where businesses publish and manage their deals.
-                </p>
-                <div class="chips"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span></div>
-                <div class="project-links">
-                    <a href="https://github.com/hamilshan" target="_blank" rel="noopener">Source code</a>
-                </div>
-            </div>
-        </article>
+                <span class="badge">Internship</span>
 
-        <article class="project reveal">
-            <div class="project-media project-media-art">
-                <svg viewBox="0 0 240 150" aria-hidden="true">
-                    <defs>
-                        <pattern id="pcb" width="20" height="20" patternUnits="userSpaceOnUse">
-                            <path d="M20 0H0V20" fill="none" stroke="#1E2A44" stroke-width="1"/>
-                        </pattern>
-                    </defs>
-                    <rect width="240" height="150" fill="url(#pcb)"/>
-                    <path d="M40 40h24l18 58h86l16-44H72" fill="none" stroke="#4D8DFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="94" cy="118" r="8" fill="#4D8DFF"/>
-                    <circle cx="154" cy="118" r="8" fill="#4D8DFF"/>
-                    <path d="M186 30c8 5 8 18 0 23M196 22c15 10 15 29 0 39" fill="none" stroke="#2DD4BF" stroke-width="4" stroke-linecap="round"/>
-                </svg>
             </div>
-            <div class="project-body">
-                <h3>Smart IoT Cart</h3>
-                <p>
-                    IoT shopping trolley that recognises products via RFID, guides shoppers with
-                    voice navigation, and detects obstacles in real time on Raspberry Pi and Arduino.
-                </p>
-                <div class="chips"><span>Raspberry Pi</span><span>Arduino</span><span>RFID</span><span>Python</span></div>
-                <div class="project-links">
-                    <a href="https://ijsred.com/volume8/issue6/paper-details/IJSRED-V8I6P166.html" target="_blank" rel="noopener">Read the paper</a>
+
+            <ul>
+                <li>Developed the Pharma Choice pharmacy management system.</li>
+                <li>Built responsive interfaces using HTML, CSS, Bootstrap, and JavaScript.</li>
+                <li>Worked with Flask and MySQL for backend development.</li>
+                <li>Implemented authentication, order management, and admin dashboard features.</li>
+            </ul>
+
+            <div class="tech-tags">
+                <span>Flask</span>
+                <span>MySQL</span>
+                <span>Bootstrap</span>
+                <span>REST API</span>
+            </div>
+
+        </div>
+
+        <!-- GOFY -->
+        <div class="timeline-item">
+
+            <div class="timeline-header">
+
+                <div>
+                    <h3>Full-Stack Web Developer</h3>
+                    <p class="company">GOFY — Hotel & Restaurant Offers Platform</p>
+                    <p class="date">Personal Startup Project</p>
                 </div>
+
+                <span class="badge">Full Stack</span>
+
             </div>
-        </article>
+
+            <ul>
+                <li>Designed and developed a platform for discovering hotel and restaurant offers.</li>
+                <li>Built a producer dashboard for businesses to manage offers.</li>
+                <li>Created category-based browsing and responsive user interfaces.</li>
+                <li>Planned scalable features including AI assistance and analytics.</li>
+            </ul>
+
+            <div class="tech-tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>React</span>
+                <span>Node.js</span>
+                <span>MongoDB</span>
+            </div>
+
+        </div>
+
+        <!-- IoT -->
+        <div class="timeline-item">
+
+            <div class="timeline-header">
+
+                <div>
+                    <h3>IoT Developer & Research Co-Author</h3>
+                    <p class="company">Smart IoT Cart</p>
+                    <p class="date">Research Project · 2025</p>
+                </div>
+
+                <span class="badge">Research</span>
+
+            </div>
+
+            <ul>
+                <li>Developed an intelligent shopping trolley for visually impaired users.</li>
+                <li>Integrated RFID product recognition, voice interaction, and obstacle detection.</li>
+                <li>Implemented real-time navigation using Raspberry Pi and Arduino.</li>
+                <li>Co-authored a published research paper in IJSRED (Volume 8, Issue 6, 2025).</li>
+            </ul>
+
+            <div class="tech-tags">
+                <span>Raspberry Pi</span>
+                <span>Arduino</span>
+                <span>RFID</span>
+                <span>IoT</span>
+                <span>Embedded Systems</span>
+            </div>
+
+        </div>
+
+        <!-- Python -->
+        <div class="timeline-item">
+
+            <div class="timeline-header">
+
+                <div>
+                    <h3>Python Developer</h3>
+                    <p class="company">Academic & Personal Projects</p>
+                    <p class="date">Ongoing</p>
+                </div>
+
+                <span class="badge">Python</span>
+
+            </div>
+
+            <ul>
+                <li>Built multiple Python applications and automation scripts.</li>
+                <li>Worked with APIs, file handling, and object-oriented programming.</li>
+                <li>Strengthened problem-solving through continuous coding practice.</li>
+            </ul>
+
+            <div class="tech-tags">
+                <span>Python</span>
+                <span>OOP</span>
+                <span>APIs</span>
+                <span>Automation</span>
+            </div>
+
+        </div>
 
     </div>
+
 </section>
 
-<!-- RESEARCH -->
-<section id="research" class="section">
-    <h2 class="section-title"><span class="idx">05.</span> Research</h2>
+<section id="projects" class="reveal">
 
-    <article class="paper reveal">
-        <div class="paper-meta">
-            <span class="pill">Published</span>
-            <span>IJSRED, Volume 8, Issue 6 (2025)</span>
-        </div>
+<h2>Featured Projects</h2>
+
+<div class="projects">
+
+<div class="project-card">
+
+<img src="assets/images/pharma-choice.png">
+
+<div class="project-content">
+
+<h3>Pharma Choice</h3>
+
+<p>Pharma Choice is a pharmacy management web application designed to simplify medicine ordering and inventory management. The system includes separate admin and customer dashboards, allowing users to browse medicines, place orders, and track purchases, while administrators can manage inventory, pricing, and order status. Built with **HTML, CSS, Bootstrap, JavaScript, Python Flask, and MySQL**, the project focuses on providing a responsive interface and an efficient user experience.
+</p>
+
+<div class="project-buttons">
+
+<a href="#">GitHub</a>
+
+<a href="#">Live Demo</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="project-card">
+
+<img src="assets/images/gofy.png">
+
+<div class="project-content">
+
+<h3>GOFY</h3>
+
+<p>GOFY is a web platform that helps users discover exclusive hotel and restaurant offers in one place. The platform provides a user-friendly interface for exploring deals by category, while businesses can manage and publish offers through a dedicated producer dashboard. Built with HTML, CSS, JavaScript, Bootstrap, React, Node.js, Express.js, and MongoDB, GOFY focuses on delivering a seamless experience for both customers and businesses..</p>
+
+<div class="project-buttons">
+
+<a href="#">GitHub</a>
+
+<a href="#">Live Demo</a>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="project-card">
+
+<img src="assets/images/iot-cart.png">
+
+<div class="project-content">
+
+<h3>Smart IoT Cart</h3>
+
+<p>Smart IoT Cart is an IoT-based shopping cart system designed to improve the retail shopping experience through automated billing and real-time product tracking. The system uses sensors and embedded technology to detect products, reduce checkout time, and enhance convenience for customers. Developed as a research-focused project, it demonstrates the practical application of IoT, automation, and embedded systems to solve real-world challenges in smart retail environments.</p>
+
+<div class="project-buttons">
+
+<a href="#">Project</a>
+
+<a href="#">Research</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="research" class="reveal">
+
+<div class="project-card">
+
+    <div class="project-content">
+
         <h3>IoT-Based Intelligent Navigation Shopping Trolley with Voice Interaction and RFID Product Recognition for Visually Impaired Shoppers</h3>
+
+        <p class="research-sub">
+            Published • IJSRED • Volume 8, Issue 6 (2025)
+        </p>
+
         <p>
-            Co-authored a research paper on an IoT-powered shopping trolley that assists visually
-            impaired users through voice navigation, RFID-based product recognition and real-time
-            obstacle detection.
+            Co-authored a research paper on an IoT-powered shopping trolley that assists visually impaired users through voice navigation, RFID-based product recognition, and real-time obstacle detection.
         </p>
-        <a class="btn btn-secondary" href="https://ijsred.com/volume8/issue6/paper-details/IJSRED-V8I6P166.html" target="_blank" rel="noopener">Read the paper</a>
-    </article>
-</section>
 
-<!-- EDUCATION + CERTIFICATES -->
-<section id="education" class="section">
-    <h2 class="section-title"><span class="idx">06.</span> Education &amp; certificates</h2>
+        <div class="project-buttons">
 
-    <div class="edu reveal">
-        <ol class="edu-list">
-            <li>
-                <span class="edu-year">2022 – 2026</span>
-                <div>
-                    <h3>Bachelor of Engineering, Computer Science</h3>
-                    <p>Vidya Vikas Institute of Engineering &amp; Technology</p>
-                </div>
-            </li>
-            <li>
-                <span class="edu-year">Higher Secondary</span>
-                <div>
-                    <h3>Higher Secondary Education</h3>
-                    <p>Markaz Boys Higher Secondary School</p>
-                </div>
-            </li>
-            <li>
-                <span class="edu-year">SSLC</span>
-                <div>
-                    <h3>Secondary School Leaving Certificate</h3>
-                    <p>Mahlara Public School</p>
-                </div>
-            </li>
-        </ol>
+            <a href="https://ijsred.com/volume8/issue6/paper-details/IJSRED-V8I6P166.html" target="_blank">
+                Read Paper
+            </a>
 
-        <div id="certificates" class="certs">
-            <figure class="cert">
-                <img src="assets/images/certificate2.jpeg" alt="Internship certificate" loading="lazy">
-                <figcaption>Internship certificate</figcaption>
-            </figure>
-            <figure class="cert">
-                <img src="assets/images/certificate1.jpeg" alt="MERN Stack certificate" loading="lazy">
-                <figcaption>MERN Stack</figcaption>
-            </figure>
+            <a href="https://ijsred.com/volume8/issue6/paper-details/IJSRED-V8I6P166.html" target="_blank">
+                Journal
+            </a>
+
         </div>
+
     </div>
+
+</div>
+
 </section>
 
-<!-- CONTACT -->
-<section id="contact" class="section contact">
-    <div class="contact-inner reveal">
-        <h2 class="contact-title">Let's work together</h2>
-        <p class="contact-sub">
-            I'm open to software engineering roles and collaborations.
-            The fastest way to reach me is by email.
-        </p>
-        <a class="btn btn-primary btn-lg" href="mailto:hamilshan7@gmail.com">hamilshan7@gmail.com</a>
+<section id="education" class="reveal">
 
-        <dl class="contact-list">
-            <div><dt>Phone</dt><dd><a href="tel:+919539987592">+91 95399 87592</a></dd></div>
-            <div><dt>Location</dt><dd>Kerala, India</dd></div>
-            <div><dt>GitHub</dt><dd><a href="https://github.com/hamilshan" target="_blank" rel="noopener">github.com/hamilshan</a></dd></div>
-            <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/hamil-shan-81610a26b" target="_blank" rel="noopener">hamil-shan</a></dd></div>
-            <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/_.hamil.__/" target="_blank" rel="noopener">@_.hamil.__</a></dd></div>
-        </dl>
-    </div>
+<h2>Education</h2>
+
+<div class="timeline">
+
+<div class="timeline-item">
+
+<h3>Bachelor of Engineering</h3>
+
+<p>Vidya Vikas Institute of Engineering & Technology</p>
+
+<p>CSE</p>
+
+<p>2022-2026</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>Higher Secondary</h3>
+
+<p>Markaz Boys Higher Secondary School</p>
+
+</div>
+
+<div class="timeline-item">
+
+<h3>SSLC</h3>
+
+<p>Mahlara Public School</p>
+
+</div>
+
+</div>
+
 </section>
 
-</main>
+<section id="certificates" class="reveal">
 
-<footer class="footer">
-    <p>© 2026 Muhammed Hamil Shan</p>
-    <p class="footer-mono">Built with HTML, CSS &amp; JavaScript</p>
+<h2>Certificates</h2>
+
+<div class="cert-grid">
+
+<div class="cert-card">
+
+<img src="assets\images\certificate2.jpeg">
+
+<h3>Internship Certificate</h3>
+
+</div>
+
+<div class="cert-card">
+
+<img src="assets/images/certificate1.jpeg">
+
+<h3>MERN Stack</h3>
+
+</div>
+
+<div class="cert-card">
+
+<img src="assets/images/certificate3.png">
+
+<h3>Web Development</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="code-section reveal">
+
+<h2>Code Meets Creativity</h2>
+
+<pre><code id="codeTyping"></code></pre>
+
+</section>
+
+<section id="contact" class="reveal">
+
+<h2>Let's Connect</h2>
+
+<div class="glass-card contact-card">
+
+<p>Email: hamilshan7@gmail.com</p>
+
+<p>Phone: +91 9539987592</p>
+
+<p>Location: Kerala, India</p>
+
+<div class="social-links">
+
+<a href=" https://github.com/hamilshan ">GitHub</a>
+
+<a href="www.linkedin.com/in/hamil-shan-81610a26b">LinkedIn</a>
+
+<a href="https://www.instagram.com/_.hamil.__/">Instagram</a>
+
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<p>© 2026 Shan. All Rights Reserved.</p>
+
 </footer>
 
 <script src="script.js"></script>
