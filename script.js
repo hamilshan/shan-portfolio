@@ -162,3 +162,23 @@ if ("IntersectionObserver" in window){
         if (el) secIO.observe(el);
     });
 }
+
+/* ---------- Light / dark toggle ---------- */
+
+const themeBtn = document.querySelector(".theme-toggle");
+const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(theme){
+    if (theme === "light") document.documentElement.setAttribute("data-theme", "light");
+    else document.documentElement.removeAttribute("data-theme");
+    themeBtn.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");
+    if (metaTheme) metaTheme.setAttribute("content", theme === "light" ? "#FBFAFF" : "#07060C");
+}
+
+applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
+
+themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light";
+    applyTheme(next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+});

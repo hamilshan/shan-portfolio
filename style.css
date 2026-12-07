@@ -1,6 +1,6 @@
 /* =========================================
-   SHAN PORTFOLIO V3
-   Professional / technical: slate, blue, teal
+   SHAN PORTFOLIO V4
+   Aurora: dark default + light toggle
 ========================================= */
 
 :root{
@@ -737,6 +737,7 @@ a{ color:inherit; }
 
 @media (max-width:880px){
     .menu-toggle{ display:block; }
+    .nav-actions{ order:2; }
     .nav-links{
         position:absolute;
         top:68px; left:0; right:0;
@@ -780,3 +781,92 @@ a{ color:inherit; }
     .js .reveal, .js .hero-text > *, .js .hero-panel{ opacity:1; transform:none; }
     html{ scroll-behavior:auto; }
 }
+
+/* =========================================
+   AURORA THEME (default, dark)
+========================================= */
+:root{
+  --bg:#07060C; --surface:rgba(255,255,255,.035); --surface-2:rgba(255,255,255,.05);
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
+  --text:#EEECF6; --muted:#9C99AE; --blue:#8B5CF6; --blue-hover:#7C3AED; --teal:#22D3EE; --amber:#F472B6;
+  --sans:"Sora", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  --radius:16px;
+}
+body{ background:var(--bg); }
+.bg-grid{
+  background-image:
+    radial-gradient(700px 420px at 15% 8%, rgba(139,92,246,.28), transparent 70%),
+    radial-gradient(600px 400px at 85% 14%, rgba(34,211,238,.18), transparent 70%),
+    radial-gradient(500px 360px at 60% 60%, rgba(244,114,182,.08), transparent 70%);
+  background-size:auto; opacity:1; mask-image:none; -webkit-mask-image:none;
+}
+.site-header{ background:rgba(7,6,12,.6); } .site-header.scrolled{ background:rgba(7,6,12,.85); }
+.hero-name{
+  background:linear-gradient(100deg,#FFFFFF 10%,#C4B5FD 45%,#67E8F9 90%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.typing{ color:var(--teal); } .typing::after{ background:var(--teal); }
+.btn-primary{ background:linear-gradient(90deg,#8B5CF6,#06B6D4); box-shadow:0 10px 30px -10px rgba(139,92,246,.7); }
+.btn-primary:hover{ filter:brightness(1.1); background:linear-gradient(90deg,#8B5CF6,#06B6D4); }
+.window,.terminal,.skill-group,.project,.paper,.cert,.contact-inner{ backdrop-filter:blur(10px); }
+.window{ box-shadow:0 0 0 1px rgba(139,92,246,.25), 0 30px 80px -20px rgba(139,92,246,.45); }
+.project:hover,.skill-group:hover{ border-color:rgba(139,92,246,.5); box-shadow:0 20px 50px -25px rgba(139,92,246,.6); }
+.chips span{ color:#D7D2F0; background:rgba(139,92,246,.1); border-color:rgba(139,92,246,.28); }
+.idx{ color:var(--teal); }
+.json .k,.terminal .k{ color:#C4B5FD; }
+.project-media-art{ background:rgba(139,92,246,.06); }
+.project-media-art path[stroke="#4D8DFF"]{ stroke:#A78BFA; } .project-media-art circle{ fill:#A78BFA; }
+.paper{ border-left-color:var(--blue); }
+.stats{ border-color:var(--line); }
+.stat strong{ background:linear-gradient(90deg,#C4B5FD,#67E8F9); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.contact-inner{ background:radial-gradient(700px 300px at 50% 0%, rgba(139,92,246,.25), transparent 70%), var(--surface); }
+.job::before{ border-color:var(--teal); background:var(--bg); }
+
+/* =========================================
+   AURORA LIGHT (toggle)
+========================================= */
+html[data-theme="light"]{
+  --bg:#FBFAFF; --surface:rgba(255,255,255,.75); --surface-2:#F3F1FA;
+  --line:rgba(20,16,50,.09); --line-strong:rgba(20,16,50,.18);
+  --text:#14112B; --muted:#5B5872; --blue:#7C3AED; --blue-hover:#6D28D9; --teal:#0E7490; --amber:#BE185D;
+  color-scheme:light;
+}
+[data-theme="light"] .bg-grid{
+  background-image:
+    radial-gradient(700px 420px at 15% 8%, rgba(139,92,246,.16), transparent 70%),
+    radial-gradient(600px 400px at 85% 14%, rgba(34,211,238,.14), transparent 70%),
+    radial-gradient(500px 360px at 60% 60%, rgba(244,114,182,.07), transparent 70%);
+}
+[data-theme="light"] .site-header{ background:rgba(251,250,255,.7); }
+[data-theme="light"] .site-header.scrolled{ background:rgba(251,250,255,.92); }
+[data-theme="light"] .hero-name{ background-image:linear-gradient(100deg,#14112B 15%,#6D28D9 55%,#0E7490 95%); }
+[data-theme="light"] .stat strong{ background-image:linear-gradient(90deg,#6D28D9,#0E7490); }
+[data-theme="light"] .window{ box-shadow:0 0 0 1px rgba(124,58,237,.18), 0 30px 70px -30px rgba(124,58,237,.35); }
+[data-theme="light"] .terminal{ background:#16132B; border-color:#16132B; }
+[data-theme="light"] .terminal .window-bar{ background:#211D3D; border-color:#2B2650; }
+[data-theme="light"] .terminal .window-title{ color:#A7A3C2; }
+[data-theme="light"] .terminal code{ color:#EEECF6; }
+[data-theme="light"] .terminal .k{ color:#C4B5FD; } [data-theme="light"] .terminal .s{ color:#67E8F9; } [data-theme="light"] .terminal .b{ color:#F9A8D4; }
+[data-theme="light"] .json .k{ color:#6D28D9; } [data-theme="light"] .json .s{ color:#0E7490; } [data-theme="light"] .json .b{ color:#BE185D; }
+[data-theme="light"] .chips span{ color:#3F3A5C; background:rgba(124,58,237,.07); border-color:rgba(124,58,237,.2); }
+[data-theme="light"] .project:hover,[data-theme="light"] .skill-group:hover{ box-shadow:0 20px 50px -28px rgba(124,58,237,.45); }
+[data-theme="light"] .project-media-art rect{ opacity:.35; }
+[data-theme="light"] .contact-inner{ background:radial-gradient(700px 300px at 50% 0%, rgba(139,92,246,.14), transparent 70%), var(--surface); }
+[data-theme="light"] .nav-links .nav-cta{ color:var(--blue); }
+
+/* Theme toggle button */
+.theme-toggle{
+  width:40px; height:40px; flex:none;
+  display:inline-flex; align-items:center; justify-content:center;
+  background:var(--surface); color:var(--text);
+  border:1px solid var(--line-strong); border-radius:10px;
+  cursor:pointer; transition:border-color .2s, background .2s;
+}
+.theme-toggle:hover{ border-color:var(--blue); }
+.theme-toggle svg{ width:18px; height:18px; }
+.theme-toggle .sun{ display:none; }
+[data-theme="light"] .theme-toggle .sun{ display:block; }
+[data-theme="light"] .theme-toggle .moon{ display:none; }
+.nav-actions{ display:flex; align-items:center; gap:10px; order:3; margin-left:12px; }
+.nav-links{ order:2; margin-left:auto; }
+[data-theme="light"] .terminal .dots i{ background:#3A3560; }
